@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Beautiful Murchana ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&display=swap');
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff6b6b;
+            opacity: 0;
+            animation: float 6s ease-in infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .dancing-text {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .romantic-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transform-style: preserve-3d;
+        }
+        
+        .yes-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .no-btn {
+            transition: all 0.2s ease;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff6b6b;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <!-- Floating Hearts Background -->
+    <div class="hearts" id="hearts"></div>
+    
+    <!-- Main Content -->
+    <div class="romantic-card p-8 md:p-12 max-w-2xl w-full mx-4 relative z-10">
+        <!-- Header with Name -->
+        <div class="text-center mb-8">
+            <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-pink-100 flex items-center justify-center border-4 border-pink-200">
+                <i class="fas fa-heart text-4xl text-pink-400"></i>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-2 dancing-text">
+                My Dearest Murchana
+            </h1>
+            <p class="text-lg text-gray-600">This is for you, my love ❤️</p>
+        </div>
+        
+        <!-- Romantic Message -->
+        <div class="bg-pink-50 rounded-2xl p-6 mb-8 text-center">
+            <i class="fas fa-quote-left text-2xl text-pink-300 mb-2"></i>
+            <p class="text-xl text-gray-700 italic mb-4">
+                "In the garden of my heart, your forgiveness is the sunshine I crave. 
+                I made a mistake, and I'm truly sorry from the bottom of my heart."
+            </p>
+            <i class="fas fa-quote-right text-2xl text-pink-300"></i>
+        </div>
+        
+        <!-- Question -->
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 dancing-text">
+                Will you forgive me, my love?
+            </h2>
+            
+            <!-- Buttons -->
+            <div class="flex justify-center space-x-6" id="buttons-container">
+                <button id="yes-btn" class="yes-btn bg-gradient-to-r from-pink-500 to-red-500 text-white px-8 py-4 rounded-full text-xl font-semibold hover:from-pink-600 hover:to-red-600 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                    YES! ❤️
+                </button>
+                <button id="no-btn" class="no-btn bg-gray-200 text-gray-600 px-6 py-3 rounded-full text-lg font-medium hover:bg-gray-300 transition-all duration-200">
+                    No
+                </button>
+            </div>
+        </div>
+        
+        <!-- Hidden Success Message -->
+        <div id="success-message" class="hidden text-center p-6 bg-green-50 rounded-2xl border-2 border-green-200">
+            <i class="fas fa-heart text-4xl text-green-400 mb-4 animate-bounce"></i>
+            <h3 class="text-2xl font-bold text-green-800 mb-2 dancing-text">Thank you, my love! ❤️</h3>
+            <p class="text-lg text-green-600">
+                You've made me the happiest person alive! 
+                I promise to cherish you forever and never hurt you again.
+            </p>
+            <div class="mt-4">
+                <i class="fas fa-kiss-wink-heart text-3xl text-pink-400"></i>
+            </div>
+        </div>
+        
+        <!-- Romantic Footer -->
+        <div class="text-center mt-8 pt-6 border-t border-gray-200">
+            <p class="text-gray-500 text-sm">
+                Made with 💖 for Murchana - The most beautiful girl in my world
+            </p>
+        </div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Button interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            createHearts();
+            
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+            const successMessage = document.getElementById('success-message');
+            const buttonsContainer = document.getElementById('buttons-container');
+            
+            let yesSize = 1;
+            let noClicked = 0;
+            const messages = [
+                "Are you sure? 🥺",
+                "Pretty please? 💖",
+                "I'll make it up to you! 🌹",
+                "I'm really sorry! 😢",
+                "You're breaking my heart 💔",
+                "I'll do anything! 🥰",
+                "Just one more chance? 🤗",
+                "You're my everything! 🌟",
+                "I can't live without you! 💕",
+                "OK, I'll keep trying! 💪"
+            ];
+            
+            noBtn.addEventListener('click', function() {
+                noClicked++;
+                
+                // Make YES button bigger
+                yesSize += 0.3;
+                yesBtn.style.transform = `scale(${yesSize})`;
+                
+                // Change NO button text with romantic messages
+                if (noClicked <= messages.length) {
+                    noBtn.textContent = messages[noClicked - 1];
+                } else {
+                    noBtn.textContent = "OK, you win! 😘";
+                    noBtn.disabled = true;
+                }
+                
+                // Make NO button smaller and move it
+                noBtn.style.transform = `scale(${0.9 - (noClicked * 0.05)})`;
+                
+                // Add some fun animation
+                yesBtn.classList.add('animate-pulse');
+                setTimeout(() => yesBtn.classList.remove('animate-pulse'), 500);
+            });
+            
+            yesBtn.addEventListener('click', function() {
+                // Hide buttons and show success message
+                buttonsContainer.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+                
+                // Create celebration confetti
+                createConfetti();
+                
+                // Play romantic message
+                speakRomanticMessage();
+            });
+        });
+        
+        // Create celebration confetti
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#f0932b'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animation = `confettiFall ${Math.random() * 3 + 2}s ease-in forwards`;
+                document.body.appendChild(confetti);
+                
+                // Add CSS for confetti animation
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes confettiFall {
+                        0% {
+                            transform: translateY(-100px) rotate(0deg);
+                            opacity: 1;
+                        }
+                        100% {
+                            transform: translateY(100vh) rotate(360deg);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+        
+        // Romantic text-to-speech
+        function speakRomanticMessage() {
+            if ('speechSynthesis' in window) {
+                const speech = new SpeechSynthesisUtterance();
+                speech.text = "Thank you my love Murchana. I promise to always cherish you and make you happy. You mean everything to me.";
+                speech.volume = 1;
+                speech.rate = 0.9;
+                speech.pitch = 1;
+                window.speechSynthesis.speak(speech);
+            }
+        }
+    </script>
+</body>
+</html>
+
